@@ -1,0 +1,52 @@
+# ─────────────────────────────────────────────────────────
+# URL Shortener – Python dependencies
+# Compatible with Python 3.10 / 3.11 / 3.12 (Windows, Mac, Linux)
+# Install: pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────
+
+# Web framework
+fastapi>=0.111.0,<0.116.0
+
+# ASGI server  
+# NOTE: plain uvicorn (no [standard]) avoids uvloop which is Linux/Mac only.
+#       This still supports --reload and all features needed for development.
+uvicorn>=0.29.0,<0.35.0
+# Extra performance layer for production (Linux/Mac only — safe to skip on Windows):
+# uvicorn[standard]>=0.29.0,<0.35.0
+
+# Database
+sqlalchemy>=2.0.30,<2.1.0
+alembic>=1.13.1,<1.15.0
+
+# Validation & settings
+pydantic>=2.7.1,<3.0.0
+pydantic-settings>=2.2.1,<3.0.0
+python-dotenv>=1.0.1
+
+# HTTP client
+httpx>=0.27.0,<0.29.0
+
+# Cache (Redis is OPTIONAL — the app runs fine without it)
+redis>=5.0.4,<6.0.0
+# hiredis is an optional C-extension that speeds up Redis parsing.
+# Remove it if you hit build errors on Windows without a C compiler.
+hiredis>=2.3.2,<3.0.0; sys_platform != "win32"
+
+# User-agent parsing
+user-agents>=2.2.0
+
+# QR code generation
+qrcode[pil]>=7.4.2,<8.0.0
+Pillow>=10.3.0,<12.0.0
+
+# Form data / file uploads
+python-multipart>=0.0.9
+
+# Async file I/O
+aiofiles>=23.2.1,<25.0.0
+
+# Sync HTTP (IP geolocation)
+requests>=2.31.0,<3.0.0
+
+# Short code generation
+shortuuid>=1.0.13

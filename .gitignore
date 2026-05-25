@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.env
+*.db
+*.sqlite3
+dist/
+*.egg-info/
+# Node
+node_modules/
+dist/
+.cache/
+*.local
+# IDE
+.idea/
+*.swp
+.DS_Store
+# Docker
+*.log
